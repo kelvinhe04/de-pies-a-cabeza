@@ -29,6 +29,11 @@ function poner(g, look, aviso = '') {
   avisar(aviso);
 }
 
+/** En telefono las listas son filas que se deslizan: deja a la vista lo elegido. */
+function aLaVista(boton, fila) {
+  if (boton && fila.scrollWidth > fila.clientWidth) fila.scrollLeft += boton.getBoundingClientRect().left - fila.getBoundingClientRect().left - 60;
+}
+
 let reloj;
 function avisar(texto) {
   const el = $('.aviso');
@@ -50,6 +55,8 @@ function pintarProbador() {
   $$('[data-g]').forEach((b) => b.setAttribute('aria-pressed', b.dataset.g === g));
   const actual = ocasionDe(g, look);
   $('.lista').innerHTML = OCASIONES.filter((o) => o[g]).map((o) => `<li><button type="button" data-ocasion="${o.id}" aria-pressed="${o === actual}">${o.nombre}</button></li>`).join('');
+
+  aLaVista($('.lista [aria-pressed="true"]'), $('.lista'));
 
   let persona = $('.puesto .figura');
   if (!persona) {
@@ -134,6 +141,8 @@ function pintarVueltas() {
     const c = p.id === elegida.p.id && z === zona ? elegida.color : Object.keys(p.colores)[0];
     return `<button type="button" data-prenda="${z}/${p.id}-${c}" aria-pressed="${z === zona && p.id === elegida.p.id}">${p.nombre}</button>`;
   }).join('')}</div>`).join('');
+  const puesta = $('.percha [aria-pressed="true"]');
+  aLaVista(puesta, puesta.parentElement);
   $('.fila').innerHTML = vueltas(g, zona, clave).map((l) => {
     const otras = describe(g, l).filter((_, k) => k !== i);
     return `<button type="button" class="probar" data-look="${g}/${l.join('/')}">${figura(g, l)}<span class="con">Con ${lista(otras)}</span></button>`;
