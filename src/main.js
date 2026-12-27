@@ -205,7 +205,7 @@ $('.puesto').addEventListener('pointerup', (e) => {
 });
 addEventListener('hashchange', () => { if (leerEnlace()) { pintarProbador(); pintarVueltas(); $('#probador').scrollIntoView(); } });
 new ResizeObserver(coser).observe($('.probador'));
-document.fonts.ready.then(coser);
+document.fonts.ready.then(() => { coser(); aLaVista($('.lista [aria-pressed="true"]'), $('.lista')); });
 
 leerEnlace();
 pintarCinta();
